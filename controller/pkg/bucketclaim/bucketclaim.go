@@ -238,12 +238,14 @@ func (b *BucketClaimListener) provisionBucketClaimOperation(ctx context.Context,
 		latest.Status.BucketReady = statusBucketReady
 
 		// Try to update the status
-		var updateErr error
-		bucketClaim, updateErr = b.bucketClaims(bucketClaim.Namespace).UpdateStatus(
+		updated, updateErr := b.bucketClaims(bucketClaim.Namespace).UpdateStatus(
 			ctx,
 			latest,
 			metav1.UpdateOptions{},
 		)
+		if updateErr == nil {
+			bucketClaim = updated
+		}
 		return updateErr
 	})
 	if err != nil {
@@ -269,12 +271,14 @@ func (b *BucketClaimListener) provisionBucketClaimOperation(ctx context.Context,
 		controllerutil.AddFinalizer(latest, util.BucketClaimFinalizer)
 
 		// Try to update
-		var updateErr error
-		bucketClaim, updateErr = b.bucketClaims(bucketClaim.Namespace).Update(
+		updated, updateErr := b.bucketClaims(bucketClaim.Namespace).Update(
 			ctx,
 			latest,
 			metav1.UpdateOptions{},
 		)
+		if updateErr == nil {
+			bucketClaim = updated
+		}
 		return updateErr
 	})
 	if err != nil {
