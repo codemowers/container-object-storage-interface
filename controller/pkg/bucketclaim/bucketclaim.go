@@ -235,7 +235,7 @@ func (b *BucketClaimListener) provisionBucketClaimOperation(ctx context.Context,
 
 		// Apply the status changes to the latest version
 		latest.Status.BucketName = statusBucketName
-		latest.Status.BucketReady = statusBucketReady
+		latest.Status.BucketReady = latest.Status.BucketReady || statusBucketReady
 
 		// Try to update the status
 		updated, updateErr := b.bucketClaims(bucketClaim.Namespace).UpdateStatus(
