@@ -35,7 +35,9 @@ LABEL description="COSI {{COMPONENT}}"
 
 LABEL org.opencontainers.image.title="COSI {{COMPONENT}}"
 LABEL org.opencontainers.image.description="Container Object Storage Interface (COSI) {{COMPONENT}}"
-LABEL org.opencontainers.image.source="https://github.com/kubernetes-sigs/container-object-storage-interface/{{COMPONENT}}"
+ARG SOURCE_REVISION
+LABEL org.opencontainers.image.source="https://github.com/codemowers/container-object-storage-interface"
+LABEL org.opencontainers.image.revision="$SOURCE_REVISION"
 LABEL org.opencontainers.image.licenses="APACHE-2.0"
 
 WORKDIR /

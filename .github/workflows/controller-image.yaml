@@ -1,0 +1,39 @@
+name: Build Codemowers COSI controller
+
+on:
+  push:
+    branches: [codemowers/release-0.2]
+  pull_request:
+    branches: [codemowers/release-0.2]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  controller:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Test controller
+        run: go test ./controller/...
+      - name: Test shared runtime
+        run: go test ./runtime
+        working-directory: internal
+      - uses: docker/login-action@v3
+        if: github.event_name != 'pull_request'
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: controller/Dockerfile
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ghcr.io/codemowers/cosi-controller:sha-${{ github.sha }}
+          build-args: SOURCE_REVISION=${{ github.sha }}

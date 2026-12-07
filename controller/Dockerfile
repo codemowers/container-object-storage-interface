@@ -37,7 +37,9 @@ LABEL description="COSI controller"
 
 LABEL org.opencontainers.image.title="COSI controller"
 LABEL org.opencontainers.image.description="Container Object Storage Interface (COSI) controller"
-LABEL org.opencontainers.image.source="https://github.com/kubernetes-sigs/container-object-storage-interface/controller"
+ARG SOURCE_REVISION
+LABEL org.opencontainers.image.source="https://github.com/codemowers/container-object-storage-interface"
+LABEL org.opencontainers.image.revision="$SOURCE_REVISION"
 LABEL org.opencontainers.image.licenses="APACHE-2.0"
 
 WORKDIR /
